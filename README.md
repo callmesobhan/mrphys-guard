@@ -206,6 +206,27 @@ Exposed provenance-gated tools:
 
 ---
 
+## Local MedGemma 2 Multimodal IFU Extractor, sCT Visual Triage & MCP Driver
+
+`mrphys_guard.medgemma_adapter` pairs local [MedGemma 2](https://developers.google.com/health-ai-developer-foundations/medgemma) (via Ollama, zero extra pip dependencies) with `mrphys-guard`'s deterministic physics and safety kernel:
+
+- **`extract_implant_spec_with_medgemma`**: reads unseen vendor MR-Conditional IFU prose or scanned patient implant wallet card PNGs, normalizes mixed units (`gauss/cm → T/m`), feeds `verify_implant_safety_csp`, and enforces the exact same hard ASTM F2503 `AbstentionError` gates (`MR_UNSAFE_DEVICE_DETECTED`, `UNSPECIFIED_IMPLANT_CONDITION`).
+- **`audit_sct_slice_with_medgemma`**: multimodal axial MRI/sCT visual pre-triage flagging suspected bone-to-air swaps, missing metal, and air-cavity ERE risks before quantitative 3D audit.
+- **`run_medgemma_mcp_session`**: drives all 9 deterministic `MCP_TOOLS` locally with MedGemma 2 native tool calling (with reasoning-guided `think=True` routing for reliable 9-tool selection).
+
+**Verified 3-way gain audit** (`scripts/audit_medgemma_gain.py`; logged in `results/medgemma_e4b_audit.json` & `results/medgemma_26b_audit.json`):
+- *Computational config*: Local **MedGemma 2 E4B** (`ollama pull medgemma2`, Apple Silicon 16 GB unified memory, `temperature=0.0`, `think=False` for JSON / `think=True` for 9-tool MCP routing); GPU **MedGemma 2 26B MoE** (`ollama pull medgemma2:26b`, NVIDIA Tesla T4 15 GB VRAM with `OLLAMA_FLASH_ATTENTION=1`, `OLLAMA_KV_CACHE_TYPE=q4_0`, `num_ctx=2048–4096`, `temperature=0.0`).
+
+| Benchmark Task | Static Generic Lookup | MedGemma 2 E4B (Local) | MedGemma 2 26B MoE (Colab T4) |
+| :--- | :---: | :---: | :---: |
+| **Unseen Vendor IFUs → Exact IEC 60601-2-33 CSP** | `0/4` (`0%`) | **`4/4` (`100%`)** | **`4/4` (`100%`)** |
+| **Mixed-Unit `gauss/cm → T/m` Normalization** | `0/4` (`0%`) | **`4/4` (`100%`)** | **`4/4` (`100%`)** |
+| **Scanned PNG Patient Implant Card → Exact CSP** | `No image support` | **`1/1` (`100%`)** | **`1/1` (`100%`)** |
+| **Hard Safety Abstention Traps (`MR_UNSAFE` / `UNSPECIFIED`)** | N/A | **`2/2` (`100%`)** | **`2/2` (`100%`)** |
+| **Live 9-Tool Native MCP Physics Invocation** | N/A | **`1/1` (`mrphys_solve_3d_distortion`)** | **`1/1` (`mrphys_solve_3d_distortion`)** |
+
+---
+
 ## Documentation, Governance & Citations
 
 - **Mathematical Specification:** [`docs/ENGINE_SPECIFICATION.md`](docs/ENGINE_SPECIFICATION.md)

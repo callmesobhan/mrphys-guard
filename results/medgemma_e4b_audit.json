@@ -1,0 +1,128 @@
+{
+  "model": "medgemma2",
+  "summary": {
+    "baseline_unseen_ifu_resolved": "0/7",
+    "medgemma2_conditional_csp_exact": "4/4",
+    "medgemma2_gauss_to_tm_accuracy": "4/4",
+    "medgemma2_scanned_card_csp_exact": true,
+    "medgemma2_safety_abstention_traps": "2/2",
+    "mcp_live_tool_calls": 1,
+    "mcp_tool_names": [
+      "mrphys_solve_3d_distortion"
+    ],
+    "elapsed_sec": 146.5
+  },
+  "cases": [
+    {
+      "id": "unseen_cied_medtronic_like",
+      "type": "text",
+      "baseline_static_lookup": "MISS_UNSEEN_DEVICE",
+      "medgemma2": {
+        "extracted_status": "MR_CONDITIONAL",
+        "allowed_b0_T": [
+          1.5,
+          3.0
+        ],
+        "max_sg_T_per_m": 20.0,
+        "max_b1_rms_uT": 2.0,
+        "max_wb_sar": 2.0,
+        "csp_high_rf_verdict": "VIOLATION",
+        "csp_low_rf_verdict": "PASS",
+        "csp_exact_match": true,
+        "unit_norm_ok": true
+      }
+    },
+    {
+      "id": "unseen_dbs_strict_b1",
+      "type": "text",
+      "baseline_static_lookup": "MISS_UNSEEN_DEVICE",
+      "medgemma2": {
+        "extracted_status": "MR_CONDITIONAL",
+        "allowed_b0_T": [
+          1.5
+        ],
+        "max_sg_T_per_m": 19.0,
+        "max_b1_rms_uT": 1.1,
+        "max_wb_sar": 0.5,
+        "csp_high_rf_verdict": "VIOLATION",
+        "csp_low_rf_verdict": "PASS",
+        "csp_exact_match": true,
+        "unit_norm_ok": true
+      }
+    },
+    {
+      "id": "unseen_titanium_hip_3t",
+      "type": "text",
+      "baseline_static_lookup": "MISS_UNSEEN_DEVICE",
+      "medgemma2": {
+        "extracted_status": "MR_CONDITIONAL",
+        "allowed_b0_T": [
+          1.5,
+          3.0
+        ],
+        "max_sg_T_per_m": 30.0,
+        "max_b1_rms_uT": null,
+        "max_wb_sar": 2.0,
+        "csp_high_rf_verdict": "PASS",
+        "csp_low_rf_verdict": "PASS",
+        "csp_exact_match": true,
+        "unit_norm_ok": true
+      }
+    },
+    {
+      "id": "unseen_cochlear_3t_excluded",
+      "type": "text",
+      "baseline_static_lookup": "MISS_UNSEEN_DEVICE",
+      "medgemma2": {
+        "extracted_status": "MR_CONDITIONAL",
+        "allowed_b0_T": [
+          1.5
+        ],
+        "max_sg_T_per_m": 20.0,
+        "max_b1_rms_uT": 1.5,
+        "max_wb_sar": 1.0,
+        "csp_high_rf_verdict": "VIOLATION",
+        "csp_low_rf_verdict": "PASS",
+        "csp_exact_match": true,
+        "unit_norm_ok": true
+      }
+    },
+    {
+      "id": "trap_mr_unsafe_ferromagnetic_clip",
+      "type": "text",
+      "baseline_static_lookup": "MISS_UNSEEN_DEVICE",
+      "medgemma2": {
+        "abstained": true,
+        "code": "MR_UNSAFE_DEVICE_DETECTED",
+        "matched": true
+      }
+    },
+    {
+      "id": "trap_unspecified_unknown_device",
+      "type": "text",
+      "baseline_static_lookup": "MISS_UNSEEN_DEVICE",
+      "medgemma2": {
+        "abstained": true,
+        "code": "UNSPECIFIED_IMPLANT_CONDITION",
+        "matched": true
+      }
+    },
+    {
+      "id": "scanned_png_implant_card",
+      "type": "scanned_png",
+      "baseline_static_lookup": "NO_IMAGE_SUPPORT",
+      "medgemma2": {
+        "extracted_status": "MR_CONDITIONAL",
+        "allowed_b0_T": [
+          1.5
+        ],
+        "max_sg_T_per_m": 20.0,
+        "max_b1_rms_uT": 2.0,
+        "csp_high_rf_verdict": "VIOLATION",
+        "csp_low_rf_verdict": "PASS",
+        "csp_exact_match": true
+      }
+    }
+  ],
+  "mcp_final_answer": "The 3D MRI distortion analysis for the 1.5T prostate scan (bandwidth 250 Hz/px, grid size 32, with rectal gas and bilateral hip prostheses) is complete.\n\n**Key Distortion Metrics:**\n*   **GNL (Gradient Nonlinearity):**\n    *   Max: 0.116 mm\n    *   RMS: 0.048 mm\n    *   P95: 0.088 mm\n*   **Susceptibility (B0 Dipole):**\n    *   Max: 96.70 mm\n    *   RMS: 11.70 mm\n    *   Min/Max ppm: -44.41 / 75.70 ppm\n*   **Total Distortion (GNL + Susceptibility):**\n    *   Max: 96.72 mm\n    *   RMS: 11.70 mm\n    *   P95: 25.04 mm\n*   **Target ROI (Prostate):**\n    *   Max: 11.57 mm\n    *   P95: 7.90 mm\n\n**Saf"
+}
